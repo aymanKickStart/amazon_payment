@@ -253,3 +253,18 @@
 -keepclassmembers,allowobfuscation class * {
   @com.google.gson.annotations.SerializedName <fields>;
 }
+
+################################################################################
+################ AMAZON PAYMENT SERVICES / PAYFORT SDK ##########################
+################################################################################
+
+# APS PayFort core SDK (AAR)
+-keep class com.amazon.payfort.** { *; }
+-keep class com.amazon.fortpayment.** { *; }
+-keep class com.paymentservices.** { *; }
+
+# Prevent reflection stripping (CRITICAL)
+-keepattributes *Annotation*
+-keepclassmembers class * {
+    @com.paymentservices.** <methods>;
+}
