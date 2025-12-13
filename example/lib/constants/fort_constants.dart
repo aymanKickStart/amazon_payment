@@ -4,12 +4,12 @@ class FortConstants {
   FortConstants._();
 
   static const FortEnvironment environment = FortEnvironment.test;
-  static const String merchantIdentifier = '';
+  static const String merchantIdentifier = 'euLeNLtV';
 
 // For Debit/Credit Card
-  static const String accessCode = '';
-  static const String shaType = '';
-  static const String shaRequestPhrase = '';
+  static const String accessCode = 'chVIDPV0dg0C7QxNCTUC';
+  static const String shaType = 'sha256';
+  static const String shaRequestPhrase = '_AQARMAP_Sha_PHR4SE';
 
 // For Apple Pay
   static const String applePayAccessCode = '';

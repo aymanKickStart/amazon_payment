@@ -1,34 +1,43 @@
-group 'com.vvvirani.amazon_payfort'
-version '1.0-SNAPSHOT'
+group = "com.vvvirani.amazon_payfort"
+version = "1.0-SNAPSHOT"
 
 buildscript {
-    ext.kotlin_version = '1.7.20'
+    ext.kotlin_version = "1.9.22"
+
     repositories {
         google()
         mavenCentral()
-        maven { url "https://android-sdk.payfort.com" }
+        maven {
+            url "https://android-sdk.payfort.com" // correct Groovy syntax
+        }
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.3.1'
+        classpath "com.android.tools.build:gradle:8.2.2"
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
 
-rootProject.allprojects {
+allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url "https://android-sdk.payfort.com" }
+        maven {
+            url "https://android-sdk.payfort.com" // correct Groovy syntax
+        }
     }
 }
 
-apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
 
 android {
     namespace "com.vvvirani.amazon_payfort"
     compileSdkVersion 34
+
+    defaultConfig {
+        minSdkVersion 21
+    }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -36,22 +45,19 @@ android {
     }
 
     kotlinOptions {
-        jvmTarget = '1.8'
+        jvmTarget = "1.8"
     }
 
     sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-    }
-
-    defaultConfig {
-        minSdkVersion 21
+        main.java.srcDirs += "src/main/kotlin"
     }
 }
 
 dependencies {
-    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
     implementation "androidx.work:work-runtime-ktx:2.8.1"
-    implementation("com.amazon:fortpayment:2.1.1:release@aar"){
+
+    implementation("com.amazon:fortpayment:2.1.1:release@aar") {
         transitive = true
     }
 }
